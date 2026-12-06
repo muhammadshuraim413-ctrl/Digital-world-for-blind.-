@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital World for Blind Official — Empowering Digital Accessibility</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-dark: #090d16;
+            --bg-dark-elevated: #111827;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent-cyan: #06b6d4;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-light: #f8fafc;
+            --border-subtle: #e2e8f0;
+            --focus-outline: #f59e0b;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* High-Visibility Focus Ring for Keyboard & Screen Reader Users */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--focus-outline);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px;
+            left: 16px;
+            background: var(--focus-outline);
+            color: #000000;
+            padding: 10px 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            z-index: 1000;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        /* 1. TOP PROFESSIONAL HERO & BRAND INTRO */
+        .hero-header {
+            background: radial-gradient(circle at top right, #1e293b 0%, var(--bg-dark) 65%);
+            color: var(--text-light);
+            padding: 4rem 6% 3.5rem 6%;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-header::before {
+            content: "";
+            position: absolute;
+            top: -120px;
+            right: -100px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(37, 99, 235, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 1.8rem;
+            max-width: 620px;
+        }
+
+        @media (max-width: 860px) {
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 860px) {
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 0.85rem 1.75rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+            background: var(--primary-dark);
+        }
+
+        .btn-outline-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.85rem 1.6rem;
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .hero-stats-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .stat-box {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 1.1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.25rem;
+            color: #38bdf8;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-box span {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* 2. STICKY MODERN NAVIGATION TABS BAR */
+        .navbar-sticky {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.75rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand-mini {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-brand-mini span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            padding: 0.6rem 1.15rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .nav-tab[aria-current="page"] {
+            background: var(--primary-light);
+            color: var(--primary);
+            box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.2);
+        }
+
+        /* 3. MAIN VIEWPORT & SECTIONS */
+        main {
+            flex: 1;
+            max-width: 1180px;
+            width: 100%;
+            margin: 2.5rem auto;
+            padding: 0 6%;
+        }
+
+        .page-section, .member-subpage, .article-subpage {
+            display: none;
+            animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-section.active, .member-subpage.active, .article-subpage.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 720px;
+        }
+
+        /* Cards & Grids */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.85rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.7rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.97rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.28rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background: #f1f5f9;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 1.2rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Team Cards & Individual Profile Pages */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 2.2rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .team-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #38bdf8;
+            font-size: 1.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem auto;
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.15);
+        }
+
+        .profile-full-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-top: 1.2rem;
+        }
+
+        .profile-banner-top {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.6rem;
+            margin-bottom: 1.6rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .profile-banner-top .avatar {
+            margin: 0;
+        }
+
+        .detail-list {
+            margin: 0.8rem 0 1.6rem 1.3rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* About & Community Cards */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 860px) {
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .community-link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-body);
+            border: 1px solid var(--border-subtle);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .community-link-item:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 860px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-field {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 0.45rem;
+            color: var(--text-main);
+        }
+
+        .form-field input, .form-field textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            background: #f8fafc;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .form-field input:focus, .form-field textarea:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Professional Multi-Column Footer */
+        footer {
+            background: var(--bg-dark);
+            color: #94a3b8;
+            padding: 3.5rem 6% 2rem 6%;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 820px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-brand h2 {
+            color: #ffffff;
+            font-size: 1.35rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-brand h2 span {
+            color: #38bdf8;
+        }
+
+        .footer-col h3 {
+            color: #ffffff;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col a, .footer-col button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover, .footer-col button:hover {
+            color: #38bdf8;
+        }
+
+        .footer-bottom {
+            padding-top: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- 1. TOP HERO / HOME INTRO SECTION -->
+    <header class="hero-header">
+        <div class="hero-container">
+            <div>
+                <span class="brand-pill">Official Digital Accessibility Hub</span>
+                <h1 class="hero-title">Digital World <span>for Blind Official</span></h1>
+                <p class="hero-subtitle">
+                    Welcome to Digital World for Blind! Dedicated to empowering the blind and visually impaired community to navigate, learn, and thrive independently in the modern digital world.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://www.youtube.com/@DigitalWorldForBlind" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Subscribe on YouTube
+                    </a>
+                    <button class="btn-outline-light" onclick="navigateTo('articles')">
+                        Explore Articles
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-stats-card" aria-label="Platform Highlights">
+                <div class="stat-box">
+                    <strong>100% Accessible</strong>
+                    <span>Screen-Reader & Keyboard Optimized</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Tech Guides</strong>
+                    <span>Assistive Software & App Reviews</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Community</strong>
+                    <span>Active WhatsApp & Telegram Support</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Inclusion</strong>
+                    <span>Bridging Tech & Equal Access</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. STICKY NAVIGATION TABS BAR -->
+    <div class="navbar-sticky">
+        <div class="navbar-inner">
+            <div class="nav-brand-mini">Digital World <span>for Blind</span></div>
+            <nav aria-label="Primary Navigation">
+                <ul>
+                    <li><button class="nav-tab" id="tab-home" aria-current="page" onclick="navigateTo('home')">Home</button></li>
+                    <li><button class="nav-tab" id="tab-articles" onclick="navigateTo('articles')">Articles</button></li>
+                    <li><button class="nav-tab" id="tab-team" onclick="navigateTo('team')">View Our Team</button></li>
+                    <li><button class="nav-tab" id="tab-about" onclick="navigateTo('about')">About</button></li>
+                    <li><button class="nav-tab" id="tab-contact" onclick="navigateTo('contact')">Contact Us</button></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 3. MAIN CONTENT AREA -->
+    <main id="main-content" tabindex="-1">
+
+        <!-- HOME SECTION -->
+        <section id="page-home" class="page-section active" aria-labelledby="home-title">
+            <div class="section-header">
+                <span class="section-eyebrow">What We Do</span>
+                <h2 id="home-title" class="section-title">Empowering Independence Through Technology</h2>
+                <p class="section-desc">
+                    Explore assistive technology tutorials, accessible application reviews, and inspiring community stories designed specifically for visually impaired users.
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div>
+                        <div class="icon-box" aria-hidden="true">01</div>
+                        <h3>Assistive Technology Tutorials</h3>
+                        <p>Step-by-step walkthroughs and honest reviews of screen readers, Braille workflows, and essential accessibility utilities.</p>
+                    </div>
+                    <button class="btn-secondary" onclick="navigateTo('articles')">Browse Tutorials &rarr;</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="icon-box" aria-hidden="true">02</div>
+                        <h3>Accessible App & Software Guides</h3>
+                        <p>Practical guides covering accessible mobile apps and desktop software to boost everyday productivity and communication.</p>
+                    </div>
+                    <button class="btn-secondary" onclick="navigateTo('articles')">View App Guides &rarr;</button>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="icon-box" aria-hidden="true">03</div>
+                        <h3>Inspiring Community Stories</h3>
+                        <p>Highlighting achievements, digital inclusion best practices, and real stories from blind and visually impaired achievers.</p>
+                    </div>
+                    <button class="btn-secondary" onclick="navigateTo('about')">Learn Our Mission &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARTICLES SECTION (WITH FULL ARTICLE READER VIEW) -->
+        <section id="page-articles" class="page-section" aria-labelledby="articles-title">
+            <!-- Articles List -->
+            <div id="articles-list-view" class="article-subpage active">
+                <div class="section-header">
+                    <span class="section-eyebrow">Knowledge Base</span>
+                    <h2 id="articles-title" class="section-title">Published Articles & Accessibility Guides</h2>
+                    <p class="section-desc">Read in-depth tutorials, software reviews, and digital accessibility best practices.</p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <div>
+                            <span class="tag">Assistive Technology</span>
+                            <h3>Mastering Screen Readers on Android & Windows</h3>
+                            <p>Learn essential keyboard shortcuts and touch gestures to navigate apps, browsers, and documents faster using TalkBack and NVDA.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openArticle('screen-readers')">Read Full Article</button>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <span class="tag">App Reviews</span>
+                            <h3>Top 5 Accessible Apps for Daily Productivity</h3>
+                            <p>A curated list of screen-reader friendly applications for reading documents, identifying objects, and managing daily tasks independently.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openArticle('accessible-apps')">Read Full Article</button>
+                    </article>
+
+                    <article class="card">
+                        <div>
+                            <span class="tag">Digital Inclusion</span>
+                            <h3>Best Practices for Web & App Accessibility</h3>
+                            <p>How semantic headings, ARIA labels, and high-contrast interfaces bridge the gap between modern technology and equal access for all.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openArticle('web-accessibility')">Read Full Article</button>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Article Reader View 1 -->
+            <article id="article-screen-readers" class="article-subpage">
+                <button class="btn-secondary" onclick="closeArticle()">&larr; Back to All Articles</button>
+                <div class="profile-full-panel">
+                    <span class="tag">Assistive Technology</span>
+                    <h2 class="section-title">Mastering Screen Readers on Android & Windows</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">Published by Digital World for Blind Official</p>
+                    <p style="margin-bottom: 1rem;">Screen readers such as <strong>TalkBack</strong> on Android and <strong>NVDA (NonVisual Desktop Access)</strong> on Windows empower blind and visually impaired users to operate smartphones and computers with complete independence.</p>
+                    <h3 style="margin: 1.2rem 0 0.6rem 0;">Key Tips for Faster Navigation</h3>
+                    <ul class="detail-list">
+                        <li><strong>Use Heading Navigation:</strong> Press <code>H</code> in NVDA or swipe up/down after selecting Headings in TalkBack to jump directly between sections.</li>
+                        <li><strong>Master Reading Controls:</strong> Switch smoothly between characters, words, lines, and links without listening to unnecessary clutter.</li>
+                        <li><strong>Customize Speech Rate:</strong> Gradually increase speech speed to process documents and web pages twice as fast.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Article Reader View 2 -->
+            <article id="article-accessible-apps" class="article-subpage">
+                <button class="btn-secondary" onclick="closeArticle()">&larr; Back to All Articles</button>
+                <div class="profile-full-panel">
+                    <span class="tag">App Reviews</span>
+                    <h2 class="section-title">Top 5 Accessible Apps for Daily Productivity</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">Published by Digital World for Blind Official</p>
+                    <p style="margin-bottom: 1rem;">Choosing well-labeled, accessible applications saves time and removes daily frustration. Here are essential tools every visually impaired user should explore:</p>
+                    <ul class="detail-list">
+                        <li><strong>Seeing AI & Lookout:</strong> Instant text reading, currency identification, and scene descriptions using your phone camera.</li>
+                        <li><strong>Envision AI:</strong> Fast OCR document scanning and multi-language text recognition.</li>
+                        <li><strong>Accessible Document Readers:</strong> Apps supporting clean text extraction for PDF and EPUB books.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Article Reader View 3 -->
+            <article id="article-web-accessibility" class="article-subpage">
+                <button class="btn-secondary" onclick="closeArticle()">&larr; Back to All Articles</button>
+                <div class="profile-full-panel">
+                    <span class="tag">Digital Inclusion</span>
+                    <h2 class="section-title">Best Practices for Web & App Accessibility</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">Published by Digital World for Blind Official</p>
+                    <p style="margin-bottom: 1rem;">True digital inclusion starts when developers build websites and apps with accessibility in mind from day one rather than treating it as an afterthought.</p>
+                    <ul class="detail-list">
+                        <li><strong>Proper ARIA Landmarks & Live Regions:</strong> Screen readers immediately announce page updates and dynamic messages.</li>
+                        <li><strong>Clear Button & Link Labels:</strong> Every interactive control should clearly describe its exact action.</li>
+                        <li><strong>Full Keyboard Focus Management:</strong> Users should be able to navigate every tab, form, and page without a mouse.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- VIEW OUR TEAM SECTION (DEDICATED SEPARATE PAGE FOR EACH MEMBER) -->
+        <section id="page-team" class="page-section" aria-labelledby="team-title">
+            <!-- Team Overview -->
+            <div id="team-list-view" class="member-subpage active">
+                <div class="section-header">
+                    <span class="section-eyebrow">Leadership</span>
+                    <h2 id="team-title" class="section-title">View Our Team</h2>
+                    <p class="section-desc">Select any team member below to view their dedicated individual profile page.</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="avatar" aria-hidden="true">MS</div>
+                        <span class="tag">Founder & Channel Owner</span>
+                        <h3>Muhammad Shuraim</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Founder and Owner of Digital World for Blind Official, leading assistive tech tutorials and accessibility education.
+                        </p>
+                        <button class="btn-primary" onclick="openMember('muhammad-shuraim')">View Full Profile Page</button>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="avatar" aria-hidden="true">HI</div>
+                        <span class="tag">Channel Manager</span>
+                        <h3>Hafiz Irtiza Hassan Khan</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Manager at Digital World for Blind Official, overseeing community coordination, operations, and member engagement.
+                        </p>
+                        <button class="btn-primary" onclick="openMember('hafiz-irtiza-hassan-khan')">View Full Profile Page</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Individual Profile Page 1: Muhammad Shuraim -->
+            <div id="member-muhammad-shuraim" class="member-subpage" aria-labelledby="shuraim-heading">
+                <button class="btn-secondary" onclick="closeMember()">&larr; Back to View Our Team</button>
+                <article class="profile-full-panel">
+                    <div class="profile-banner-top">
+                        <div class="avatar" aria-hidden="true">MS</div>
+                        <div>
+                            <span class="tag">Founder & Channel Owner</span>
+                            <h2 id="shuraim-heading" class="section-title" style="margin-bottom: 0.2rem;">Muhammad Shuraim</h2>
+                            <p style="color: var(--text-secondary); font-weight: 500;">Digital World for Blind Official</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 0.6rem;">Biography & Leadership</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.3rem;">
+                        <strong>Muhammad Shuraim</strong> is the Founder and Owner of <strong>Digital World for Blind Official</strong>. Driven by a mission to bridge the gap between modern technology and digital accessibility, he creates comprehensive screen-reader tutorials, software guides, and assistive technology reviews for the blind and visually impaired community.
+                    </p>
+
+                    <h3 style="margin-bottom: 0.6rem;">Key Responsibilities</h3>
+                    <ul class="detail-list">
+                        <li>Vision, strategy, and content direction for Digital World for Blind Official</li>
+                        <li>Producing accessible tutorials for Android, Windows, and assistive software</li>
+                        <li>Advocating for digital inclusion and accessible design standards</li>
+                    </ul>
+
+                    <a href="https://www.youtube.com/@DigitalWorldForBlind" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Visit Official YouTube Channel
+                    </a>
+                </article>
+            </div>
+
+            <!-- Individual Profile Page 2: Hafiz Irtiza Hassan Khan -->
+            <div id="member-hafiz-irtiza-hassan-khan" class="member-subpage" aria-labelledby="irtiza-heading">
+                <button class="btn-secondary" onclick="closeMember()">&larr; Back to View Our Team</button>
+                <article class="profile-full-panel">
+                    <div class="profile-banner-top">
+                        <div class="avatar" aria-hidden="true">HI</div>
+                        <div>
+                            <span class="tag">Channel Manager</span>
+                            <h2 id="irtiza-heading" class="section-title" style="margin-bottom: 0.2rem;">Hafiz Irtiza Hassan Khan</h2>
+                            <p style="color: var(--text-secondary); font-weight: 500;">Digital World for Blind Official</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 0.6rem;">Biography & Management Role</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.3rem;">
+                        <strong>Hafiz Irtiza Hassan Khan</strong> serves as the Channel Manager of <strong>Digital World for Blind Official</strong>. He manages day-to-day channel operations, coordinates community support across messaging groups, and ensures members receive timely updates and assistance.
+                    </p>
+
+                    <h3 style="margin-bottom: 0.6rem;">Key Responsibilities</h3>
+                    <ul class="detail-list">
+                        <li>Managing community growth and member support across WhatsApp and Telegram</li>
+                        <li>Coordinating video releases, announcements, and audience feedback</li>
+                        <li>Supporting smooth operational management alongside the channel founder</li>
+                    </ul>
+
+                    <a href="https://chat.whatsapp.com/LunAppbWT8UL5Tubw7vfYM" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Join Official WhatsApp Community
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="page-about" class="page-section" aria-labelledby="about-title">
+            <div class="section-header">
+                <span class="section-eyebrow">Our Story & Mission</span>
+                <h2 id="about-title" class="section-title">About Digital World for Blind Official</h2>
+                <p class="section-desc">Bridging the gap between technology and accessibility for the blind and visually impaired community.</p>
+            </div>
+
+            <div class="about-layout">
+                <div class="card">
+                    <div>
+                        <h3>Who We Are</h3>
+                        <p>
+                            <strong>Welcome to Digital World for Blind!</strong> Our channel and digital platform are dedicated to empowering the blind and visually impaired community to navigate and thrive in the digital world.
+                        </p>
+
+                        <h3>Our History & Journey</h3>
+                        <p>
+                            Founded by <strong>Muhammad Shuraim</strong> and managed with <strong>Hafiz Irtiza Hassan Khan</strong>, Digital World for Blind was created to solve a major challenge: most online tech tutorials rely entirely on visual demonstrations. We started producing clear, screen-reader friendly tutorials, accessible app reviews, and practical tech guides. Today, Digital World for Blind Official connects learners across YouTube, WhatsApp, and Telegram.
+                        </p>
+
+                        <h3>Our Core Mission</h3>
+                        <ul class="detail-list" style="margin-bottom: 0;">
+                            <li>To bridge the gap between technology and accessibility.</li>
+                            <li>To provide valuable resources and support for the blind and visually impaired community.</li>
+                            <li>To promote digital inclusion and equality for all.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Official Community Channels</h3>
+                        <p>Connect with us on social media and messaging platforms for new content, updates, and community support:</p>
+
+                        <a href="https://www.youtube.com/@DigitalWorldForBlind" target="_blank" rel="noopener noreferrer" class="community-link-item">
+                            <span>Official YouTube Channel</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VatVug4IHphAok7ffs2O" target="_blank" rel="noopener noreferrer" class="community-link-item">
+                            <span>Official WhatsApp Channel</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://chat.whatsapp.com/LunAppbWT8UL5Tubw7vfYM" target="_blank" rel="noopener noreferrer" class="community-link-item">
+                            <span>WhatsApp Community Group</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://t.me/dwbl56" target="_blank" rel="noopener noreferrer" class="community-link-item">
+                            <span>Official Telegram Channel</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT US SECTION -->
+        <section id="page-contact" class="page-section" aria-labelledby="contact-title">
+            <div class="section-header">
+                <span class="section-eyebrow">Get In Touch</span>
+                <h2 id="contact-title" class="section-title">Contact Us</h2>
+                <p class="section-desc">Have questions, feedback, or collaboration inquiries? Reach out to our team directly.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="card">
+                    <div>
+                        <h3>Direct Contact Information</h3>
+                        <p>You can email us anytime for support, tutorial requests, or official queries.</p>
+
+                        <div style="margin-bottom: 1.4rem;">
+                            <strong style="display: block; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">Official Email</strong>
+                            <a href="mailto:digitalworldforblind@gmail.com" style="color: var(--primary); font-weight: 700; font-size: 1.05rem; text-decoration: none;">
+                                digitalworldforblind@gmail.com
+                            </a>
+                        </div>
+
+                        <div style="margin-bottom: 1.4rem;">
+                            <strong style="display: block; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">Leadership</strong>
+                            <p style="margin: 0.25rem 0 0 0; color: var(--text-main);">
+                                <strong>Owner:</strong> Muhammad Shuraim<br>
+                                <strong>Manager:</strong> Hafiz Irtiza Hassan Khan
+                            </p>
+                        </div>
+
+                        <div>
+                            <strong style="display: block; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">Community Support</strong>
+                            <p style="margin: 0.25rem 0 0 0;">Join our WhatsApp Community or Telegram Channel from the About section for instant updates.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h3>Send a Message</h3>
+                        <form onsubmit="submitContactForm(event)">
+                            <div class="form-field">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-field">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" required placeholder="Enter your email address">
+                            </div>
+                            <div class="form-field">
+                                <label for="contact-message">Your Message</label>
+                                <textarea id="contact-message" rows="5" required placeholder="Write your question, suggestion, or feedback..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Send Email Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2>Digital World <span>for Blind Official</span></h2>
+                    <p style="font-size: 0.95rem; max-width: 380px;">
+                        Empowering the blind and visually impaired community to navigate and thrive in the digital world through accessible tutorials, app guides, and community support.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><button onclick="navigateTo('home')">Home</button></li>
+                        <li><button onclick="navigateTo('articles')">Articles</button></li>
+                        <li><button onclick="navigateTo('team')">View Our Team</button></li>
+                        <li><button onclick="navigateTo('about')">About Us</button></li>
+                        <li><button onclick="navigateTo('contact')">Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Official Links</h3>
+                    <ul>
+                        <li><a href="https://www.youtube.com/@DigitalWorldForBlind" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+                        <li><a href="https://whatsapp.com/channel/0029VatVug4IHphAok7ffs2O" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a></li>
+                        <li><a href="https://chat.whatsapp.com/LunAppbWT8UL5Tubw7vfYM" target="_blank" rel="noopener noreferrer">WhatsApp Community</a></li>
+                        <li><a href="https://t.me/dwbl56" target="_blank" rel="noopener noreferrer">Telegram Channel</a></li>
+                        <li><a href="mailto:digitalworldforblind@gmail.com">digitalworldforblind@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright 2026 Digital World for Blind Official. All rights reserved.</p>
+                <p>Owner: Muhammad Shuraim | Manager: Hafiz Irtiza Hassan Khan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const routes = {
+            home: "Home — Digital World for Blind Official",
+            articles: "Articles — Digital World for Blind Official",
+            team: "View Our Team — Digital World for Blind Official",
+            about: "About — Digital World for Blind Official",
+            contact: "Contact Us — Digital World for Blind Official"
+        };
+
+        const teamProfiles = {
+            "muhammad-shuraim": "Muhammad Shuraim — Digital World for Blind Official",
+            "hafiz-irtiza-hassan-khan": "Hafiz Irtiza Hassan Khan — Digital World for Blind Official"
+        };
+
+        const articleTitles = {
+            "screen-readers": "Mastering Screen Readers on Android & Windows — Digital World for Blind Official",
+            "accessible-apps": "Top 5 Accessible Apps for Daily Productivity — Digital World for Blind Official",
+            "web-accessibility": "Best Practices for Web & App Accessibility — Digital World for Blind Official"
+        };
+
+        function navigateTo(sectionId, pushHistory = true) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.removeAttribute('aria-current'));
+
+            const targetSection = document.getElementById('page-' + sectionId);
+            const targetTab = document.getElementById('tab-' + sectionId);
+
+            if (targetSection && targetTab) {
+                if (sectionId === 'team') closeMember(false);
+                if (sectionId === 'articles') closeArticle(false);
+
+                targetSection.classList.add('active');
+                targetTab.setAttribute('aria-current', 'page');
+                document.title = routes[sectionId] || "Digital World for Blind Official";
+
+                if (pushHistory) {
+                    history.pushState({ section: sectionId }, "", "#" + sectionId);
+                }
+
+                announce("Loaded " + routes[sectionId]);
+            }
+        }
+
+        function openMember(slug, pushHistory = true) {
+            if (!teamProfiles[slug]) return;
+            document.querySelectorAll('.member-subpage').forEach(el => el.classList.remove('active'));
+            const panel = document.getElementById('member-' + slug);
+            if (panel) {
+                panel.classList.add('active');
+                document.title = teamProfiles[slug];
+                if (pushHistory) {
+                    history.pushState({ section: 'team', member: slug }, "", "#team/" + slug);
+                }
+                announce("Opened profile for " + teamProfiles[slug]);
+            }
+        }
+
+        function closeMember(pushHistory = true) {
+            document.querySelectorAll('.member-subpage').forEach(el => el.classList.remove('active'));
+            const list = document.getElementById('team-list-view');
+            if (list) {
+                list.classList.add('active');
+                document.title = routes.team;
+                if (pushHistory) {
+                    history.pushState({ section: 'team' }, "", "#team");
+                }
+                announce("Returned to View Our Team");
+            }
+        }
+
+        function openArticle(slug, pushHistory = true) {
+            if (!articleTitles[slug]) return;
+            document.querySelectorAll('.article-subpage').forEach(el => el.classList.remove('active'));
+            const articleEl = document.getElementById('article-' + slug);
+            if (articleEl) {
+                articleEl.classList.add('active');
+                document.title = articleTitles[slug];
+                if (pushHistory) {
+                    history.pushState({ section: 'articles', article: slug }, "", "#articles/" + slug);
+                }
+                announce("Opened article: " + articleTitles[slug]);
+            }
+        }
+
+        function closeArticle(pushHistory = true) {
+            document.querySelectorAll('.article-subpage').forEach(el => el.classList.remove('active'));
+            const list = document.getElementById('articles-list-view');
+            if (list) {
+                list.classList.add('active');
+                document.title = routes.articles;
+                if (pushHistory) {
+                    history.pushState({ section: 'articles' }, "", "#articles");
+                }
+                announce("Returned to Articles list");
+            }
+        }
+
+        function announce(message) {
+            const announcer = document.getElementById('live-announcer');
+            announcer.textContent = message;
+            const mainEl = document.getElementById('main-content');
+            mainEl.focus();
+        }
+
+        function syncWithUrl() {
+            const hash = window.location.hash.replace('#', '');
+            if (!hash) return;
+
+            if (hash.startsWith('team/')) {
+                const memberSlug = hash.split('/')[1];
+                navigateTo('team', false);
+                openMember(memberSlug, false);
+            } else if (hash.startsWith('articles/')) {
+                const articleSlug = hash.split('/')[1];
+                navigateTo('articles', false);
+                openArticle(articleSlug, false);
+            } else if (routes[hash]) {
+                navigateTo(hash, false);
+            }
+        }
+
+        window.addEventListener('popstate', syncWithUrl);
+        window.addEventListener('DOMContentLoaded', syncWithUrl);
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const msg = document.getElementById('contact-message').value;
+
+            const subject = encodeURIComponent("Website Inquiry from " + name);
+            const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + msg);
+            window.location.href = `mailto:digitalworldforblind@gmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
